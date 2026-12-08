@@ -1,12 +1,11 @@
 <script setup lang="ts">
 import { onMounted, ref } from 'vue'
 import PokemonCard, { type Pokemon } from './PokemonCard.vue'
+import { API_URL } from '../api'
 
 const pokemons = ref<Pokemon[]>([])
 const loading = ref(true)
 const error = ref<string | null>(null)
-
-const API_URL = import.meta.env.VITE_API_URL || 'https://pokeapi.co/api/v2'
 
 // https://pokeapi.co/api/v2/pokemon/1/ -> 1
 function parseId(url: string): number {

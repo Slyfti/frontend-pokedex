@@ -11,7 +11,7 @@ defineProps<{
 </script>
 
 <template>
-  <div class="pokemon">
+  <RouterLink :to="{ name: 'pokemon', params: { name: pokemon.name } }" class="pokemon">
     <img
       class="pokemon-sprite"
       :src="`https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${id}.png`"
@@ -21,7 +21,7 @@ defineProps<{
       <h4 class="pokemon-name">{{ pokemon.name }}</h4>
       <span class="pokemon-id">#{{ id }}</span>
     </div>
-  </div>
+  </RouterLink>
 </template>
 
 <style scoped>
@@ -32,6 +32,8 @@ defineProps<{
   border: 1px #888 solid;
   padding: 12px 16px;
   gap: 8px;
+  color: inherit;
+  text-decoration: none;
 }
 
 .pokemon-sprite {
