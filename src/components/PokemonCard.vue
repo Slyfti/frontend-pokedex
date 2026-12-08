@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { useTeamStore } from '../stores/team'
+
 export interface Pokemon {
   name: string
   url: string
@@ -8,6 +10,8 @@ defineProps<{
   pokemon: Pokemon
   id: number
 }>()
+
+const team = useTeamStore()
 </script>
 
 <template>
@@ -21,10 +25,16 @@ defineProps<{
       <h4 class="pokemon-name">{{ pokemon.name }}</h4>
       <span class="pokemon-id">#{{ id }}</span>
     </div>
+    <span v-if="team.has(pokemon.name)" class="pokemon-in-team">Dans l'équipe</span>
   </RouterLink>
 </template>
 
 <style scoped>
+.pokemon-in-team {
+  font-size: 0.8em;
+  font-weight: bold;
+}
+
 .pokemon {
   display: flex;
   flex-direction: column;

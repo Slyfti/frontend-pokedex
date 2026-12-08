@@ -1,7 +1,8 @@
 <script setup lang="ts">
-import { ref, watch } from 'vue'
+import { computed, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { API_URL } from '../api'
+import { useTeamStore } from '../stores/team'
 
 interface PokemonDetails {
   id: number
@@ -14,6 +15,7 @@ interface PokemonDetails {
 }
 
 const route = useRoute()
+const team = useTeamStore()
 
 const pokemon = ref<PokemonDetails | null>(null)
 const loading = ref(true)
@@ -46,6 +48,24 @@ async function getPokemon(name: string) {
   }
 }
 
+const inTeam = computed(() => pokemon.value !== null && team.has(pokemon.value.name))
+
+// Check inTeam first: a Pokémon of a full team must still be removable
+const teamButtonLabel = computed(() => {
+  if (inTeam.value) return "Retirer de l'équipe"
+  if (team.isFull) return 'Équipe complète'
+  return "Ajouter à l'équipe"
+})
+
+function toggleTeam() {
+  if (!pokemon.value) return
+  if (inTeam.value) {
+    team.remove(pokemon.value.name)
+  } else {
+    team.add({ id: pokemon.value.id, name: pokemon.value.name })
+  }
+}
+
 // The component is reused when going from /pokemon/a to /pokemon/b,
 // so onMounted would not run again: watch the param instead.
 // immediate: true also loads on the first display.
@@ -70,6 +90,10 @@ watch(
       :alt="pokemon.name"
     />
     <h2 class="pokemon-name">#{{ pokemon.id }} {{ pokemon.name }}</h2>
+
+    <button type="button" :disabled="!inTeam && team.isFull" @click="toggleTeam">
+      {{ teamButtonLabel }}
+    </button>
 
     <ul class="pokemon-types">
       <li v-for="t in pokemon.types" :key="t.type.name" class="pokemon-type">
