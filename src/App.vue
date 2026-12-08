@@ -1,7 +1,8 @@
 <script setup lang="ts">
-import HelloWorld from './components/HelloWorld.vue'
+import PokemonList from './components/PokemonList.vue'
 </script>
 
 <template>
   <h1>Pokedex</h1>
+  <PokemonList></PokemonList>
 </template>
