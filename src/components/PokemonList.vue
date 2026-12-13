@@ -13,7 +13,7 @@ function parseId(url: string): number {
 }
 
 async function getPokemonList() {
-  const url = API_URL + '/pokemon/';
+  const url = API_URL + '/pokemon?limit=151';
   console.log(url)
   const options = {method: 'GET'};
 
